@@ -1,0 +1,51 @@
+[project]
+name = "project-1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "y11-y11", email = "guaishouyjj@qq.com" }
+]
+requires-python = ">=3.12"
+    dependencies = [
+        "cachetools>=7.1.7",
+        "chromadb>=1.5.9",
+        "docling>=2.119.0",
+        "fastapi==0.135.1",
+        "markdownify==1.2.2",
+        "numpy>=2.5.2",
+        "openai>=3.1.0",
+        "pandas>=3.0.5",
+        "pdfplumber>=0.11.10",
+        "python-docx>=1.2.0",
+        "python-dotenv>=1.2.2",
+        "python-multipart>=0.0.32",
+        "sentence-transformers>=5.7.0",
+        "tenacity>=9.1.4",
+        "torch>=2.10.0",
+        "torchvision>=0.25.0",
+        "uvicorn==0.42.0",
+]
+
+
+[project.scripts]
+project-1 = "project_1:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+
+[tool.uv]
+# 将所有包的默认下载源设置为清华镜像
+index-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true  # 保持 explicit=true，使其只用于 torch 和 torchvision
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
